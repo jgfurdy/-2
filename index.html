@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Біоніка: Патенти природи (Розширена версія)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050505;
+            font-family: 'Lato', sans-serif;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #050505;
+        }
+
+        .slide-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 50px 80px;
+            background-color: #0c0c0c;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; margin: 0; }
+        
+        .slide-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #0ea5e9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 15px;
+            width: 100%;
+        }
+
+        p, li { font-size: 20px; line-height: 1.5; color: #cbd5e1; }
+        h3 { font-size: 28px; color: #38bdf8; margin-bottom: 15px; }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin: 30px 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .image-wrapper {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #222;
+            height: 400px;
+            background: #111;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bullet-list { list-style: none; padding: 0; }
+        .bullet-list li { position: relative; padding-left: 45px; margin-bottom: 15px; }
+        .bullet-list li i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            color: #0ea5e9;
+            font-size: 22px;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 15px;
+            width: 100%;
+            color: #475569;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .title-layout {
+            text-align: center;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .title-layout h1 { font-size: 85px; line-height: 1.1; margin-bottom: 25px; }
+        .title-layout .subtitle { font-size: 28px; color: #cbd5e1; opacity: 0.7; }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+            z-index: 9999;
+        }
+
+        .nav-btn {
+            background: rgba(20, 20, 20, 0.85);
+            border: 2px solid #222;
+            color: #0ea5e9;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 22px;
+        }
+
+        .nav-btn:hover {
+            border-color: #0ea5e9;
+            background: #0ea5e9;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+
+    <div class="slide-container active">
+        <div class="title-layout">
+            <h1>БІОНІКА:<br>ПАТЕНТИ ПРИРОДИ</h1>
+            <p class="subtitle">Як жива природа надихає інженерів на створення майбутнього</p>
+        </div>
+        <div class="slide-footer">
+            <span>1 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Що таке біоніка?</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <p><strong>Біоніка</strong> (від грецького "bion" — елемент життя) — це міждисциплінарна наука, яка поєднує біологію та техніку. Її головна мета — вивчення принципів організації та функціонування живих організмів для вирішення складних інженерних задач.</p>
+                    <p>Природа є найгеніальнішим інженером у світі. Протягом мільярдів років еволюції вона створювала ідеальні форми, енергоефективні механізми та надміцні матеріали. Біоніка вчить нас не просто копіювати ці форми, а розуміти принципи їхньої роботи.</p>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop" alt="Bionics Science Concept">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>2 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Історія та Леонардо да Вінчі</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&auto=format&fit=crop" alt="Engineering History">
+                </div>
+                <div>
+                    <h3>Перші кроки генія</h3>
+                    <p>Хоча термін "біоніка" з'явився лише у 1960 році, ідеї використання біологічних принципів у техніці існують сотні років. Геніальний Леонардо да Вінчі ще у XV столітті детально вивчав анатомію птахів та кажанів.</p>
+                    <p>Він створив перші креслення орнітоптера — літального апарата, який мав махати крилами за зразком птахів. Сьогодні його вважають першим справжнім біоніком, чиї ідеї випередили свій час на п'ять століть.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>3 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Реп'ях та застібка-липучка</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Випадкове відкриття</h3>
+                    <p>У 1941 році швейцарський інженер Жорж де Местраль повернувся з полювання і помітив сотні плодів реп'яха на шерсті свого собаки. Замість того, щоб просто їх викинути, він розглянув їх під мікроскопом.</p>
+                    <ul class="bullet-list">
+                        <li><i class="fa-solid fa-microscope"></i> <strong>Секрет природи:</strong> Кожен колючий плід має сотні мікроскопічних гачків.</li>
+                        <li><i class="fa-solid fa-shirt"></i> <strong>Технологія:</strong> На основі цього було створено застібку Velcro (липучку), яка сьогодні незамінна у взутті, спортивному одязі та навіть у спорядженні космонавтів.</li>
+                    </ul>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?w=800&auto=format&fit=crop" alt="Velcro Surface Closeup">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>4 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Птахи та основи авіації</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800&auto=format&fit=crop" alt="Flight and Birds">
+                </div>
+                <div>
+                    <h3>Геометрія підйомної сили</h3>
+                    <p>Людина змогла піднятися в повітря лише завдяки тому, що ретельно скопіювала секрети птахів. Головний секрет — у формі крила. Вигнутий профіль змушує повітря зверху рухатися швидше, що створює різницю тиску та підйомну силу.</p>
+                    <p>Також біоніка допомогла створити обтічну форму фюзеляжу літаків. Форма тіла птахів і швидких риб (як-от тунець) є ідеальною для мінімізації опору повітря чи води, що дозволяє розвивати величезні швидкості при менших витратах енергії.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>5 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Вінґлети на крилах літаків</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Секрет польоту орла</h3>
+                    <p>Ви, мабуть, помічали вертикальні загнуті кінчики на крилах сучасних лайнерів. Їх називають вінґлетами. Цю деталь інженери запозичили у хижих птахів (орлів та беркутів), які розставляють пір'я на кінцях крил під час ширяння.</p>
+                    <ul class="bullet-list">
+                        <li><i class="fa-solid fa-wind"></i> <strong>Фізика:</strong> Вони гасять потужні завихрення повітря на кінцях крил.</li>
+                        <li><i class="fa-solid fa-gas-pump"></i> <strong>Економія:</strong> Це робить політ стабільнішим та економить до 5% авіаційного палива, що суттєво зменшує викиди в атмосферу.</li>
+                    </ul>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&auto=format&fit=crop" alt="Winglet on Aircraft Wing">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>6 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Ехолокація: бачити звуком</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800&auto=format&fit=crop" alt="Dolphins and Ultrasound">
+                </div>
+                <div>
+                    <h3>Орієнтація у темряві</h3>
+                    <p>Кажани та дельфіни мають дивовижну здатність "бачити" вухами. Вони випромінюють ультразвукові сигнали, які відбиваються від предметів або здобичі і повертаються назад у вигляді луни. Мозок тварини миттєво обробляє цей сигнал і малює 3D-картину простору.</p>
+                    <p>На основі цього принципу люди створили <strong>сонари</strong> для кораблів, які допомагають бачити дно та косяки риб, а також <strong>радари</strong> для авіації та ППО, що фіксують об'єкти на відстані сотень кілометрів.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>7 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Біоніка в архітектурі: кістки</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Шедевр конструкції</h3>
+                    <p>Ейфелева вежа — один із найбільш яскравих прикладів архітектурної біоніки. Гюстав Ейфель розробив її структуру, вивчивши будову головки стегнової кістки людини. Всередині кістка не суцільна, а має складне переплетення дрібних перегородок.</p>
+                    <p>Мереживо сталевих балок вежі ідеально повторює цю біологічну структуру. Це дозволяє величезній споруді бути надзвичайно міцною, але при цьому легкою та стійкою до сильних вітрів.</p>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&auto=format&fit=crop" alt="Eiffel Tower Detail">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>8 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Стійкість хмарочосів</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop" alt="Skyscrapers and Nature Patterns">
+                </div>
+                <div>
+                    <h3>Принцип соломини</h3>
+                    <p>Ви коли-небудь замислювалися, чому тонка соломина жита або пшениці не ламається від сильного вітру? Її секрет у будові: стебло порожнє всередині, але має міцні кільцеві перегородки — ребра жорсткості.</p>
+                    <p>Цей принцип широко використовують сучасні архітектори. Надвисокі хмарочоси будують з порожньою центральною частиною і дуже міцним зовнішнім каркасом. Це дозволяє будівлі "пружинити" під тиском вітру, залишаючись цілою і неушкодженою.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>9 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Шкіра акули та гідродинаміка</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Перемога над тертям</h3>
+                    <p>Акули здатні плавати зі швидкістю понад 50 км/год. Виявилося, що їхня шкіра вкрита мікроскопічними лусочками — зубчиками. Вони спрямовують потоки води прямо вздовж тіла, не дозволяючи утворюватися гальмівним завихренням.</p>
+                    <ul class="bullet-list">
+                        <li><i class="fa-solid fa-person-swimming"></i> <strong>Спорт:</strong> Текстура плавальних костюмів Fastskin копіює шкіру акули, допомагаючи плавцям встановлювати світові рекорди.</li>
+                        <li><i class="fa-solid fa-ship"></i> <strong>Флот:</strong> Спеціальне покриття для корпусів кораблів зменшує витрати палива та перешкоджає наростанню водоростей.</li>
+                    </ul>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1559166631-ef208440c75a?w=800&auto=format&fit=crop" alt="Great White Shark">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>10 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Ефект лотоса: самоочищення</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1528183429752-a97d0bf99b5a?w=800&auto=format&fit=crop" alt="Lotus Leaf Detail">
+                </div>
+                <div>
+                    <h3>Абсолютна чистота</h3>
+                    <p>Квітка лотоса вважається символом чистоти, оскільки її листя завжди залишається чистим і сухим. Секрет полягає в нано-структурах на поверхні: мікроскопічні горбки вкриті воском, тому вода не змочує листок, а згортається у краплі.</p>
+                    <p>Біоніка перенесла цей "ефект лотоса" у виробництво. Сьогодні існують самоочисні фарби для фасадів будинків, скло для автомобілів та тканини, з яких бруд просто змивається звичайною водою, не залишаючи плям.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>11 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Лапки гекона та робототехніка</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Проти гравітації</h3>
+                    <p>Ящірки гекони — справжні акробати, які бігають по вертикальному склу і навіть по стелі догори ногами. Це можливо завдяки мільйонам нано-волосків на їхніх лапках, які взаємодіють з поверхнею на молекулярному рівні.</p>
+                    <p>Вчені скопіювали цей механізм для створення <strong>"сухого клею"</strong> та роботів-скелелазів. Такі роботи можуть бути незамінними при рятувальних операціях у зруйнованих будівлях або для обслуговування космічних станцій зовні.</p>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=800&auto=format&fit=crop" alt="Gecko Lizard">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>12 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Термітники та вентиляція</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=800&auto=format&fit=crop" alt="Eco Building Design">
+                </div>
+                <div>
+                    <h3>Природний кондиціонер</h3>
+                    <p>У африканській пустелі спека досягає +40°C, проте всередині термітників завжди комфортні +25°C. Комахи будують складну мережу вертикальних каналів для пасивної циркуляції повітря.</p>
+                    <p>Архітектори запозичили цю ідею для будівництва великого торгового центру <strong>Eastgate</strong> в Африці. Будівля не має електричних кондиціонерів, але вона завжди прохолодна завдяки природній тязі повітря, що економить 90% електроенергії.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>13 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title">Сучасні біонічні протези</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Керування силою думки</h3>
+                    <p>Біонічна медицина сьогодні здатна на дива — повертати людям можливість повноцінно рухатися. Сучасні біонічні протези рук і ніг обладнані чутливими датчиками, які зчитують електричні імпульси з м'язів людини.</p>
+                    <p>Завдяки спеціальним алгоритмам, людина може керувати штучною кінцівкою так само природно, як власною: просто подумавши про рух, вона змушує пальці стискатися чи розтискатися. Це найвище досягнення сучасної біоніки.</p>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop" alt="Bionic Limb Technology">
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>14 / 15</span>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <div class="title-layout">
+            <h2 style="font-size: 80px; color: #0ea5e9; margin-bottom: 30px;">ДЯКУЮ ЗА УВАГУ!</h2>
+            <p style="font-size: 26px; color: #cbd5e1; opacity: 0.8; max-width: 800px;">Природа вже все вигадала протягом мільярдів років еволюції. Наше завдання як майбутніх науковців — навчитися спостерігати, розуміти та берегти її секрети.</p>
+        </div>
+        <div class="slide-footer">
+            <span>15 / 15</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="nav-controls">
+    <div class="nav-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></div>
+    <div class="nav-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide-container');
+    let currentSlideIndex = 0;
+
+    function showSlide(index) {
+        slides[currentSlideIndex].classList.remove('active');
+        currentSlideIndex = (index + slides.length) % slides.length;
+        slides[currentSlideIndex].classList.add('active');
+    }
+
+    function nextSlide() { showSlide(currentSlideIndex + 1); }
+    function prevSlide() { showSlide(currentSlideIndex - 1); }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+</script>
+
+</body>
+</html>
